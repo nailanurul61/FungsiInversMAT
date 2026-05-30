@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fungsi Invers - Math Learning</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-icon"><i class="fas fa-infinity"></i></span>
+          <span class="logo-text"
+            >fungsi <span class="logo-accent">invers</span></span
+          >
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#materi" class="nav-link">Materi</a></li>
+          <li><a href="#rumus" class="nav-link">Rumus</a></li>
+          <li><a href="#contoh-soal" class="nav-link">Contoh Soal</a></li>
+          <li><a href="#latihan" class="nav-link">Latihan</a></li>
+          <li><a href="#kesimpulan" class="nav-link">Kesimpulan</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="floating-math fm1">f(x)</div>
+        <div class="floating-math fm2">f⁻¹(x)</div>
+        <div class="floating-math fm3">y = x</div>
+        <div class="floating-math fm4">∫</div>
+        <div class="floating-math fm5">∑</div>
+        <div class="floating-math fm6">√x</div>
+      </div>
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-graduation-cap"></i> Matematika SMA Kelas XI
+          </div>
+          <h1 class="hero-title">
+            Belajar <span class="gradient-text">Fungsi Invers</span> dengan
+            Mudah
+          </h1>
+          <p class="hero-subtitle">
+            Pelajari pengertian, rumus, cara mencari invers, dan contoh soal
+            fungsi invers secara lengkap dan interaktif.
+          </p>
+          <div class="hero-buttons">
+            <a href="#materi" class="btn btn-primary"
+              ><i class="fas fa-play"></i> Mulai Belajar</a
+            >
+            <a href="#latihan" class="btn btn-outline"
+              ><i class="fas fa-pencil-alt"></i> Latihan Soal</a
+            >
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">14</span
+              ><span class="stat-label">Sub Materi</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">8</span
+              ><span class="stat-label">Contoh Soal</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">5</span
+              ><span class="stat-label">Soal Latihan</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="graph-card">
+            <div class="graph-header">
+              <i class="fas fa-chart-line"></i> Grafik Fungsi Invers
+            </div>
+            <canvas id="heroChart" width="340" height="240"></canvas>
+            <div class="graph-legend">
+              <span class="legend-item"
+                ><span class="dot blue"></span>f(x) = 2x+3</span
+              >
+              <span class="legend-item"
+                ><span class="dot purple"></span>f⁻¹(x) = (x−3)/2</span
+              >
+              <span class="legend-item"
+                ><span class="dot gray"></span>y = x</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== A. PENGERTIAN ===== -->
+    <section class="section" id="materi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-book-open"></i> A. Pengertian
+          </div>
+          <h2 class="section-title">
+            Pengertian <span class="gradient-text">Fungsi Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            Fungsi invers adalah fungsi kebalikan dari suatu fungsi
+          </p>
+        </div>
+
+        <div class="pengertian-hero">
+          <div class="pengertian-text">
+            <p class="lead-text">
+              Fungsi invers adalah fungsi yang
+              <strong>membalik</strong> pemetaan dari fungsi asalnya. Jika suatu
+              fungsi mengubah nilai <em>x</em> menjadi <em>y</em>, maka fungsi
+              invers mengubah kembali nilai <em>y</em> menjadi <em>x</em>.
+            </p>
+            <div class="notasi-box">
+              <div class="notasi-label"><i class="fas fa-tag"></i> Notasi</div>
+              <div class="notasi-formula">f⁻¹(x)</div>
+              <div class="notasi-desc">dibaca "f invers dari x"</div>
+            </div>
+          </div>
+          <div class="pengertian-diagram">
+            <div class="diagram-box">
+              <div class="diagram-title">Cara Kerja Fungsi Invers</div>
+              <div class="diagram-flow">
+                <div class="d-node input">x = 1</div>
+                <div class="d-arrow right">
+                  <span>f(x) = 2x+3</span><i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="d-node output">y = 5</div>
+              </div>
+              <div class="diagram-flow reverse">
+                <div class="d-node input2">x = 1</div>
+                <div class="d-arrow left">
+                  <i class="fas fa-arrow-left"></i><span>f⁻¹(x) = (x−3)/2</span>
+                </div>
+                <div class="d-node output2">y = 5</div>
+              </div>
+              <div class="diagram-note">
+                f(1) = 2(1)+3 = <strong>5</strong> &nbsp;|&nbsp; f⁻¹(5) =
+                (5−3)/2 = <strong>1</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="materi-grid">
+          <div class="materi-card card-blue">
+            <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+            <h3>Definisi Formal</h3>
+            <p>
+              Jika f memetakan x ke y, maka f⁻¹ memetakan y kembali ke x.
+              Keduanya saling berkebalikan.
+            </p>
+            <div class="card-formula">f(x) = y &nbsp;⟺&nbsp; f⁻¹(y) = x</div>
+          </div>
+          <div class="materi-card card-purple">
+            <div class="card-icon"><i class="fas fa-link"></i></div>
+            <h3>Sifat Identitas</h3>
+            <p>
+              Komposisi fungsi dengan inversnya selalu menghasilkan fungsi
+              identitas (nilai kembali ke asal).
+            </p>
+            <div class="card-formula">f(f⁻¹(x)) = f⁻¹(f(x)) = x</div>
+          </div>
+          <div class="materi-card card-indigo">
+            <div class="card-icon"><i class="fas fa-tag"></i></div>
+            <h3>Lambang Fungsi Invers</h3>
+            <p>
+              Fungsi invers dari f(x) dilambangkan dengan f⁻¹(x). Tanda "−1"
+              bukan pangkat, melainkan notasi invers.
+            </p>
+            <div class="card-formula">f⁻¹(x) ≠ 1/f(x)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== B. SYARAT ===== -->
+    <section class="section section-alt" id="syarat">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-check-circle"></i> B. Syarat
+          </div>
+          <h2 class="section-title">
+            Syarat Fungsi <span class="gradient-text">Memiliki Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            Tidak semua fungsi memiliki invers — hanya fungsi satu-satu
+            (bijektif)
+          </p>
+        </div>
+        <div class="syarat-container">
+          <div class="syarat-main">
+            <div class="syarat-alert">
+              <div class="alert-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="alert-content">
+                <strong>Penting!</strong> Suatu fungsi memiliki invers
+                <em>jika dan hanya jika</em> fungsi tersebut merupakan
+                <strong
+                  >fungsi satu-satu (korespondensi satu-satu / bijektif)</strong
+                >.
+              </div>
+            </div>
+            <div class="syarat-list-grid">
+              <div class="syarat-item green">
+                <div class="si-icon"><i class="fas fa-check"></i></div>
+                <div class="si-content">
+                  <h4>
+                    Setiap anggota domain memiliki pasangan berbeda di kodomain
+                  </h4>
+                  <p>
+                    Tidak ada dua nilai x yang menghasilkan nilai y yang sama
+                  </p>
+                </div>
+              </div>
+              <div class="syarat-item green">
+                <div class="si-icon"><i class="fas fa-check"></i></div>
+                <div class="si-content">
+                  <h4>Lulus Uji Garis Horizontal</h4>
+                  <p>
+                    Setiap garis horizontal hanya memotong grafik di satu titik
+                  </p>
+                </div>
+              </div>
+              <div class="syarat-item green">
+                <div class="si-icon"><i class="fas fa-check"></i></div>
+                <div class="si-content">
+                  <h4>Fungsi Bijektif</h4>
+                  <p>
+                    Fungsi harus bersifat injektif (satu-satu) dan surjektif
+                    (onto)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="syarat-compare">
+            <div class="compare-card has-invers">
+              <div class="compare-header">
+                <i class="fas fa-check-circle"></i> Memiliki Invers
+              </div>
+              <div class="compare-body">
+                <div class="compare-formula">f(x) = 2x + 1</div>
+                <p>Fungsi linear — setiap x menghasilkan y yang unik</p>
+                <div class="compare-check">f(1) = 3, f(2) = 5, f(3) = 7 ✓</div>
+              </div>
+            </div>
+            <div class="compare-card no-invers">
+              <div class="compare-header">
+                <i class="fas fa-times-circle"></i> Tidak Memiliki Invers
+              </div>
+              <div class="compare-body">
+                <div class="compare-formula">f(x) = x²</div>
+                <p>Fungsi kuadrat — dua nilai x menghasilkan y yang sama</p>
+                <div class="compare-check">f(2) = 4 dan f(−2) = 4 ✗</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== C. CARA MENENTUKAN ===== -->
+    <section class="section" id="rumus">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-calculator"></i> C. Cara Menentukan
+          </div>
+          <h2 class="section-title">
+            Cara Menentukan <span class="gradient-text">Fungsi Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            4 langkah sistematis untuk mencari fungsi invers dari sembarang
+            fungsi
+          </p>
+        </div>
+        <div class="steps-container">
+          <div class="step-flow">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h4>Ganti f(x) menjadi y</h4>
+                <p>Ubah notasi fungsi menjadi persamaan dengan variabel y</p>
+                <div class="step-formula">
+                  f(x) = 2x + 3 &nbsp;→&nbsp; <strong>y = 2x + 3</strong>
+                </div>
+              </div>
+            </div>
+            <div class="step-arrow"><i class="fas fa-arrow-down"></i></div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h4>Tukar posisi x dan y</h4>
+                <p>Ganti semua x menjadi y dan semua y menjadi x</p>
+                <div class="step-formula">
+                  y = 2x + 3 &nbsp;→&nbsp; <strong>x = 2y + 3</strong>
+                </div>
+              </div>
+            </div>
+            <div class="step-arrow"><i class="fas fa-arrow-down"></i></div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h4>Selesaikan persamaan untuk y</h4>
+                <p>Isolasi variabel y di satu sisi persamaan</p>
+                <div class="step-formula">
+                  x = 2y + 3 &nbsp;→&nbsp; x − 3 = 2y &nbsp;→&nbsp;
+                  <strong>y = (x − 3) / 2</strong>
+                </div>
+              </div>
+            </div>
+            <div class="step-arrow"><i class="fas fa-arrow-down"></i></div>
+            <div class="step-item step-result">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h4>Ganti y dengan f⁻¹(x)</h4>
+                <p>Ubah kembali notasi y menjadi f⁻¹(x)</p>
+                <div class="step-formula result-formula">
+                  <strong>f⁻¹(x) = (x − 3) / 2</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rumus-cards">
+            <div class="rumus-card">
+              <div class="rumus-title">
+                <i class="fas fa-star"></i> Rumus Fungsi Linear
+              </div>
+              <div class="rumus-body">
+                <p>Untuk fungsi linear <strong>f(x) = ax + b</strong> :</p>
+                <div class="big-formula">f⁻¹(x) = (x − b) / a</div>
+                <p class="rumus-note">dengan syarat a ≠ 0</p>
+              </div>
+            </div>
+            <div class="rumus-card">
+              <div class="rumus-title">
+                <i class="fas fa-divide"></i> Rumus Fungsi Pecahan
+              </div>
+              <div class="rumus-body">
+                <p>Untuk <strong>f(x) = (ax + b) / (cx + d)</strong> :</p>
+                <div class="big-formula">f⁻¹(x) = (−dx + b) / (cx − a)</div>
+                <p class="rumus-note">dengan syarat ad − bc ≠ 0</p>
+              </div>
+            </div>
+            <div class="rumus-card">
+              <div class="rumus-title">
+                <i class="fas fa-square-root-alt"></i> Rumus Fungsi Akar
+              </div>
+              <div class="rumus-body">
+                <p>Untuk <strong>f(x) = √(x − a)</strong> :</p>
+                <div class="big-formula">f⁻¹(x) = x² + a</div>
+                <p class="rumus-note">dengan syarat x ≥ 0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== D. CONTOH MENENTUKAN ===== -->
+    <section class="section section-alt" id="contoh-menentukan">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-chalkboard-teacher"></i> D. Contoh Menentukan
+          </div>
+          <h2 class="section-title">
+            Contoh Menentukan <span class="gradient-text">Fungsi Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            Latihan langkah demi langkah dengan berbagai jenis fungsi
+          </p>
+        </div>
+        <div class="soal-container">
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Contoh 1 — Fungsi Linear</span>
+              <span class="soal-level easy">Mudah</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = 3x − 6</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Penyelesaian
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan y = f(x):
+                &nbsp;<code>y = 3x − 6</code>
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Tukar x dan y: &nbsp;<code
+                  >x = 3y − 6</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Selesaikan untuk y:
+                &nbsp;<code>x + 6 = 3y &nbsp;→&nbsp; y = (x + 6) / 3</code>
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = (x + 6) / 3</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Contoh 2 — Fungsi Pecahan Sederhana</span>
+              <span class="soal-level easy">Mudah</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = (x − 2) / 5</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Penyelesaian
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan: &nbsp;<code
+                  >y = (x − 2) / 5</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Tukar x dan y: &nbsp;<code
+                  >x = (y − 2) / 5</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Kalikan kedua ruas dengan 5:
+                &nbsp;<code>5x = y − 2</code>
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">④</span> Selesaikan: &nbsp;<code
+                  >y = 5x + 2</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = 5x + 2</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Contoh 3 — Fungsi Pecahan Kompleks</span>
+              <span class="soal-level medium">Sedang</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = (2x + 1) / 3</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Penyelesaian
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan: &nbsp;<code
+                  >y = (2x + 1) / 3</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Tukar x dan y: &nbsp;<code
+                  >x = (2y + 1) / 3</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Kalikan kedua ruas dengan 3:
+                &nbsp;<code>3x = 2y + 1</code>
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">④</span> Selesaikan: &nbsp;<code
+                  >3x − 1 = 2y &nbsp;→&nbsp; y = (3x − 1) / 2</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = (3x − 1) / 2</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Contoh 4 — Fungsi Akar</span>
+              <span class="soal-level medium">Sedang</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = √(x − 1)</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Penyelesaian
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan: &nbsp;<code
+                  >y = √(x − 1)</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Kuadratkan kedua ruas:
+                &nbsp;<code>y² = x − 1</code>
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Selesaikan untuk x:
+                &nbsp;<code>x = y² + 1</code>
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">④</span> Tukar x dan y: &nbsp;<code
+                  >y = x² + 1</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = x² + 1</strong> &nbsp;(x ≥ 0)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== E. HUBUNGAN FUNGSI & INVERS ===== -->
+    <section class="section" id="hubungan">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-link"></i> E. Hubungan
+          </div>
+          <h2 class="section-title">
+            Hubungan Fungsi dan <span class="gradient-text">Fungsi Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            Fungsi dan inversnya saling mengembalikan nilai ke kondisi awal
+          </p>
+        </div>
+        <div class="hubungan-grid">
+          <div class="hubungan-card main-card">
+            <div class="hc-icon"><i class="fas fa-sync-alt"></i></div>
+            <h3>Sifat Utama</h3>
+            <p>
+              Jika f⁻¹(x) adalah invers dari f(x), maka berlaku dua sifat
+              berikut:
+            </p>
+            <div class="hc-formulas">
+              <div class="hc-formula blue">f(f⁻¹(x)) = x</div>
+              <div class="hc-formula purple">f⁻¹(f(x)) = x</div>
+            </div>
+            <p class="hc-note">
+              Artinya: fungsi dan invers saling mengembalikan nilai awal
+            </p>
+          </div>
+          <div class="hubungan-card">
+            <div class="hc-icon"><i class="fas fa-calculator"></i></div>
+            <h3>Bukti dengan Contoh</h3>
+            <p>
+              Misalkan <strong>f(x) = 2x + 5</strong>, maka
+              <strong>f⁻¹(x) = (x − 5) / 2</strong>
+            </p>
+            <div class="bukti-steps">
+              <div class="bukti-step">
+                <span class="bs-label">f(f⁻¹(x))</span>
+                <span class="bs-eq"
+                  >= f((x−5)/2) = 2·(x−5)/2 + 5 = (x−5) + 5 =
+                  <strong>x ✓</strong></span
+                >
+              </div>
+              <div class="bukti-step">
+                <span class="bs-label">f⁻¹(f(x))</span>
+                <span class="bs-eq"
+                  >= f⁻¹(2x+5) = (2x+5−5)/2 = 2x/2 = <strong>x ✓</strong></span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="hubungan-card">
+            <div class="hc-icon"><i class="fas fa-arrows-alt-h"></i></div>
+            <h3>Domain & Range Bertukar</h3>
+            <div class="domain-table">
+              <div class="dt-row header">
+                <span>Fungsi f(x)</span><span>Fungsi f⁻¹(x)</span>
+              </div>
+              <div class="dt-row">
+                <span>Domain f</span><span>Range f⁻¹</span>
+              </div>
+              <div class="dt-row">
+                <span>Range f</span><span>Domain f⁻¹</span>
+              </div>
+            </div>
+            <p class="hc-note">
+              Domain dan range saling bertukar antara fungsi dan inversnya
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== F. GRAFIK ===== -->
+    <section class="section section-alt" id="grafik">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-chart-line"></i> F. Grafik
+          </div>
+          <h2 class="section-title">
+            Grafik <span class="gradient-text">Fungsi Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            Grafik f⁻¹(x) adalah pencerminan grafik f(x) terhadap garis y = x
+          </p>
+        </div>
+        <div class="grafik-container">
+          <div class="grafik-visual">
+            <div class="chart-wrapper">
+              <canvas id="grafikChart" width="480" height="420"></canvas>
+            </div>
+            <div class="grafik-legend">
+              <div class="legend-row">
+                <span class="dot-lg blue"></span><span>f(x) = 2x + 3</span>
+              </div>
+              <div class="legend-row">
+                <span class="dot-lg purple"></span
+                ><span>f⁻¹(x) = (x − 3) / 2</span>
+              </div>
+              <div class="legend-row">
+                <span class="dot-lg gray"></span
+                ><span>y = x (garis cermin)</span>
+              </div>
+            </div>
+            <div class="titik-box">
+              <div class="titik-title">
+                <i class="fas fa-map-marker-alt"></i> Contoh Titik Cermin
+              </div>
+              <div class="titik-row">
+                <span class="titik-f"
+                  >f(x) memiliki titik <strong>(2, 7)</strong></span
+                >
+                <i class="fas fa-arrows-alt-h"></i>
+                <span class="titik-inv"
+                  >f⁻¹(x) memiliki titik <strong>(7, 2)</strong></span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="grafik-info">
+            <div class="grafik-card">
+              <div class="grafik-card-icon"><i class="fas fa-mirror"></i></div>
+              <h4>Refleksi terhadap y = x</h4>
+              <p>
+                Grafik f⁻¹(x) adalah <strong>bayangan cermin</strong> dari
+                grafik f(x) terhadap garis y = x. Setiap titik (a, b) pada f(x)
+                memiliki pasangan (b, a) pada f⁻¹(x).
+              </p>
+            </div>
+            <div class="grafik-card">
+              <div class="grafik-card-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <h4>Aturan Titik Cermin</h4>
+              <p>
+                Jika fungsi memiliki titik <strong>(a, b)</strong>, maka
+                inversnya memiliki titik <strong>(b, a)</strong>. Koordinat x
+                dan y saling bertukar.
+              </p>
+              <div class="titik-contoh">(2, 5) &nbsp;→&nbsp; (5, 2)</div>
+            </div>
+            <div class="grafik-card">
+              <div class="grafik-card-icon">
+                <i class="fas fa-arrows-alt-h"></i>
+              </div>
+              <h4>Titik Potong Sumbu</h4>
+              <p>
+                Titik potong f(x) dengan sumbu-y menjadi titik potong f⁻¹(x)
+                dengan sumbu-x, dan sebaliknya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== G. KOMPOSISI FUNGSI ===== -->
+    <section class="section" id="komposisi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-circle-notch"></i> G. Komposisi Fungsi
+          </div>
+          <h2 class="section-title">
+            Komposisi Fungsi dan <span class="gradient-text">Invers</span>
+          </h2>
+          <p class="section-subtitle">
+            Hubungan antara komposisi fungsi dengan fungsi invers
+          </p>
+        </div>
+        <div class="komposisi-grid">
+          <div class="komposisi-card kc-blue">
+            <div class="kc-icon"><i class="fas fa-circle-notch"></i></div>
+            <h4>Pengertian Komposisi</h4>
+            <p>
+              Komposisi fungsi adalah penggabungan dua fungsi, di mana hasil
+              fungsi pertama menjadi input fungsi kedua.
+            </p>
+            <div class="kc-formula">(f ∘ g)(x) = f(g(x))</div>
+          </div>
+          <div class="komposisi-card kc-purple">
+            <div class="kc-icon"><i class="fas fa-undo"></i></div>
+            <h4>Invers Komposisi</h4>
+            <p>
+              Invers dari komposisi dua fungsi adalah komposisi invers keduanya
+              dengan urutan terbalik.
+            </p>
+            <div class="kc-formula">(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹</div>
+          </div>
+          <div class="komposisi-card kc-indigo">
+            <div class="kc-icon"><i class="fas fa-equals"></i></div>
+            <h4>Fungsi Identitas</h4>
+            <p>
+              Komposisi fungsi dengan inversnya menghasilkan fungsi identitas I,
+              yaitu fungsi yang mengembalikan nilai itu sendiri.
+            </p>
+            <div class="kc-formula">f ∘ f⁻¹ = I</div>
+          </div>
+        </div>
+
+        <!-- Fungsi Identitas -->
+        <div class="identitas-box">
+          <div class="identitas-header">
+            <div class="id-icon"><i class="fas fa-fingerprint"></i></div>
+            <div>
+              <h3>H. Fungsi Identitas</h3>
+              <p>
+                Fungsi identitas adalah fungsi yang mengembalikan nilai input
+                itu sendiri tanpa perubahan.
+              </p>
+            </div>
+          </div>
+          <div class="identitas-content">
+            <div class="id-formula-box">
+              <div class="id-formula">f(x) = x</div>
+              <div class="id-example">
+                Contoh: f(3) = 3, f(−5) = −5, f(100) = 100
+              </div>
+            </div>
+            <div class="id-note">
+              <i class="fas fa-lightbulb"></i>
+              Fungsi identitas adalah "netral" dalam komposisi fungsi, seperti
+              angka 0 dalam penjumlahan atau angka 1 dalam perkalian.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RUMUS PENTING ===== -->
+    <section class="section section-alt" id="rumus-penting">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-bookmark"></i> H. Ringkasan Rumus
+          </div>
+          <h2 class="section-title">
+            Rumus <span class="gradient-text">Penting</span>
+          </h2>
+          <p class="section-subtitle">
+            Kumpulan rumus dan sifat penting fungsi invers yang wajib dihapal
+          </p>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card fc-blue">
+            <div class="fc-icon"><i class="fas fa-undo"></i></div>
+            <h4>Fungsi Invers Dasar</h4>
+            <div class="fc-formula">f⁻¹(x) = y ⟺ f(y) = x</div>
+            <p>Definisi dasar fungsi invers</p>
+          </div>
+          <div class="formula-card fc-purple">
+            <div class="fc-icon"><i class="fas fa-circle-notch"></i></div>
+            <h4>Komposisi Fungsi</h4>
+            <div class="fc-formula">(f ∘ g)(x) = f(g(x))</div>
+            <p>Penggabungan dua fungsi</p>
+          </div>
+          <div class="formula-card fc-indigo">
+            <div class="fc-icon"><i class="fas fa-equals"></i></div>
+            <h4>Sifat Identitas 1</h4>
+            <div class="fc-formula">f(f⁻¹(x)) = x</div>
+            <p>Komposisi f dengan inversnya</p>
+          </div>
+          <div class="formula-card fc-teal">
+            <div class="fc-icon"><i class="fas fa-sync-alt"></i></div>
+            <h4>Sifat Identitas 2</h4>
+            <div class="fc-formula">f⁻¹(f(x)) = x</div>
+            <p>Komposisi invers dengan f</p>
+          </div>
+          <div class="formula-card fc-rose">
+            <div class="fc-icon"><i class="fas fa-check-double"></i></div>
+            <h4>Invers Komposisi</h4>
+            <div class="fc-formula">(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹</div>
+            <p>Urutan terbalik saat diinvers</p>
+          </div>
+          <div class="formula-card fc-amber">
+            <div class="fc-icon"><i class="fas fa-layer-group"></i></div>
+            <h4>Invers Ganda</h4>
+            <div class="fc-formula">(f⁻¹)⁻¹ = f</div>
+            <p>Invers dari invers = fungsi asal</p>
+          </div>
+          <div class="formula-card fc-green">
+            <div class="fc-icon"><i class="fas fa-fingerprint"></i></div>
+            <h4>Fungsi Identitas</h4>
+            <div class="fc-formula">f(x) = x</div>
+            <p>Mengembalikan nilai itu sendiri</p>
+          </div>
+          <div class="formula-card fc-cyan">
+            <div class="fc-icon"><i class="fas fa-check-circle"></i></div>
+            <h4>Syarat Satu-Satu</h4>
+            <div class="fc-formula">f(a) = f(b) ⟹ a = b</div>
+            <p>Fungsi harus injektif</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== M. CONTOH SOAL & PEMBAHASAN ===== -->
+    <section class="section" id="contoh-soal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-chalkboard-teacher"></i> I. Contoh Soal
+          </div>
+          <h2 class="section-title">
+            Contoh Soal & <span class="gradient-text">Pembahasan</span>
+          </h2>
+          <p class="section-subtitle">
+            Berbagai tipe soal fungsi invers dengan langkah penyelesaian lengkap
+          </p>
+        </div>
+        <div class="soal-container">
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Soal 1 — Fungsi Linear</span>
+              <span class="soal-level easy">Mudah</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = 4x + 1</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Jawaban
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan y = f(x):
+                &nbsp;<code>y = 4x + 1</code>
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Tukar x dan y: &nbsp;<code
+                  >x = 4y + 1</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Selesaikan: &nbsp;<code
+                  >x − 1 = 4y &nbsp;→&nbsp; y = (x − 1) / 4</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = (x − 1) / 4</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Soal 2 — Pembuktian f(f⁻¹(x)) = x</span>
+              <span class="soal-level medium">Sedang</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Buktikan bahwa
+              <strong>f(f⁻¹(x)) = x</strong> jika <strong>f(x) = 2x + 5</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Jawaban
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Cari f⁻¹(x): &nbsp;<code
+                  >y = 2x + 5 → x = 2y + 5 → y = (x − 5) / 2</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Jadi: &nbsp;<code
+                  >f⁻¹(x) = (x − 5) / 2</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Hitung f(f⁻¹(x)): &nbsp;<code
+                  >f((x−5)/2) = 2·(x−5)/2 + 5 = (x−5) + 5 = x</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>Terbukti: f(f⁻¹(x)) = x ✓</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Soal 3 — Mencari Nilai Invers</span>
+              <span class="soal-level easy">Mudah</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = (x + 3) / 2</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Jawaban
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan: &nbsp;<code
+                  >y = (x + 3) / 2</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Tukar x dan y: &nbsp;<code
+                  >x = (y + 3) / 2</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Kalikan 2: &nbsp;<code
+                  >2x = y + 3</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">④</span> Selesaikan: &nbsp;<code
+                  >y = 2x − 3</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = 2x − 3</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Soal 4 — Fungsi Pecahan Rasional</span>
+              <span class="soal-level hard">Sulit</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Tentukan invers dari
+              <strong>f(x) = (2x + 1) / (x − 3)</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Jawaban
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Misalkan: &nbsp;<code
+                  >y = (2x + 1) / (x − 3)</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Tukar x dan y: &nbsp;<code
+                  >x = (2y + 1) / (y − 3)</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span> Kalikan silang: &nbsp;<code
+                  >x(y − 3) = 2y + 1 &nbsp;→&nbsp; xy − 3x = 2y + 1</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">④</span> Kumpulkan y: &nbsp;<code
+                  >xy − 2y = 3x + 1 &nbsp;→&nbsp; y(x − 2) = 3x + 1</code
+                >
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>f⁻¹(x) = (3x + 1) / (x − 2)</strong>, x ≠ 2
+              </div>
+            </div>
+          </div>
+
+          <div class="soal-card">
+            <div class="soal-header">
+              <span class="soal-num">Soal 5 — Komposisi Fungsi Invers</span>
+              <span class="soal-level hard">Sulit</span>
+            </div>
+            <div class="soal-question">
+              <i class="fas fa-question-circle"></i> Diketahui
+              <strong>f(x) = 2x + 3</strong> dan <strong>g(x) = x − 1</strong>.
+              Tentukan <strong>(f ∘ g)⁻¹(x)</strong>
+            </div>
+            <div class="soal-toggle" onclick="toggleSoal(this)">
+              <i class="fas fa-eye"></i> Lihat Jawaban
+            </div>
+            <div class="soal-pembahasan">
+              <div class="langkah">
+                <span class="langkah-num">①</span> Cari (f ∘ g)(x): &nbsp;<code
+                  >f(g(x)) = f(x−1) = 2(x−1) + 3 = 2x − 2 + 3 = 2x + 1</code
+                >
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">②</span> Misalkan h(x) = 2x + 1, cari
+                h⁻¹(x):
+              </div>
+              <div class="langkah">
+                <span class="langkah-num">③</span>
+                <code>y = 2x + 1 → x = 2y + 1 → y = (x − 1) / 2</code>
+              </div>
+              <div class="langkah result">
+                <span class="langkah-num">✓</span>
+                <strong>(f ∘ g)⁻¹(x) = (x − 1) / 2</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LATIHAN SOAL ===== -->
+    <section class="section section-alt" id="latihan">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-pencil-alt"></i> Latihan
+          </div>
+          <h2 class="section-title">
+            Latihan <span class="gradient-text">Soal</span>
+          </h2>
+          <p class="section-subtitle">
+            Uji pemahamanmu dengan soal pilihan ganda berikut ini
+          </p>
+        </div>
+        <div class="quiz-container">
+          <div class="quiz-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="progressText">0 / 5 soal dijawab</span>
+          </div>
+          <div id="quizQuestions">
+            <div class="quiz-card" data-q="1">
+              <div class="quiz-num">Soal 1 dari 5</div>
+              <div class="quiz-question">
+                Jika f(x) = x + 4, maka f⁻¹(x) = ?
+              </div>
+              <div class="quiz-options">
+                <label class="option"
+                  ><input type="radio" name="q1" value="a" /><span
+                    >x + 4</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q1" value="b" /><span
+                    >x − 4</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q1" value="c" /><span
+                    >4 − x</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q1" value="d" /><span
+                    >4x</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="quiz-card" data-q="2">
+              <div class="quiz-num">Soal 2 dari 5</div>
+              <div class="quiz-question">
+                Fungsi invers dari f(x) = 2x − 6 adalah...
+              </div>
+              <div class="quiz-options">
+                <label class="option"
+                  ><input type="radio" name="q2" value="a" /><span
+                    >(x + 6) / 2</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q2" value="b" /><span
+                    >(x − 6) / 2</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q2" value="c" /><span
+                    >2x + 6</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q2" value="d" /><span
+                    >(x + 2) / 6</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="quiz-card" data-q="3">
+              <div class="quiz-num">Soal 3 dari 5</div>
+              <div class="quiz-question">
+                Nilai f⁻¹(7) jika f(x) = 3x + 1 adalah...
+              </div>
+              <div class="quiz-options">
+                <label class="option"
+                  ><input type="radio" name="q3" value="a" /><span
+                    >3</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q3" value="b" /><span
+                    >2</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q3" value="c" /><span
+                    >4</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q3" value="d" /><span
+                    >22</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="quiz-card" data-q="4">
+              <div class="quiz-num">Soal 4 dari 5</div>
+              <div class="quiz-question">
+                Grafik f⁻¹(x) merupakan refleksi grafik f(x) terhadap garis...
+              </div>
+              <div class="quiz-options">
+                <label class="option"
+                  ><input type="radio" name="q4" value="a" /><span
+                    >y = 0</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q4" value="b" /><span
+                    >x = 0</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q4" value="c" /><span
+                    >y = x</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q4" value="d" /><span
+                    >y = −x</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="quiz-card" data-q="5">
+              <div class="quiz-num">Soal 5 dari 5</div>
+              <div class="quiz-question">
+                Syarat suatu fungsi memiliki invers adalah fungsi tersebut harus
+                bersifat...
+              </div>
+              <div class="quiz-options">
+                <label class="option"
+                  ><input type="radio" name="q5" value="a" /><span
+                    >Kontinu</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q5" value="b" /><span
+                    >Bijektif (satu-satu dan onto)</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q5" value="c" /><span
+                    >Polinomial</span
+                  ></label
+                >
+                <label class="option"
+                  ><input type="radio" name="q5" value="d" /><span
+                    >Genap</span
+                  ></label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn btn-primary btn-quiz" onclick="checkAnswers()">
+              <i class="fas fa-check"></i> Cek Jawaban
+            </button>
+            <button class="btn btn-quiz btn-reset" onclick="resetQuiz()">
+              <i class="fas fa-redo"></i> Ulangi
+            </button>
+          </div>
+          <div class="quiz-result" id="quizResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== L. PENERAPAN ===== -->
+    <section class="section" id="penerapan">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-globe"></i> J. Penerapan
+          </div>
+          <h2 class="section-title">
+            Penerapan Fungsi Invers dalam
+            <span class="gradient-text">Kehidupan</span>
+          </h2>
+          <p class="section-subtitle">
+            Fungsi invers digunakan dalam berbagai bidang kehidupan sehari-hari
+          </p>
+        </div>
+        <div class="penerapan-grid">
+          <div class="penerapan-card">
+            <div class="penerapan-icon tech-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h4>Teknologi</h4>
+            <p>
+              Digunakan dalam sistem enkripsi dan dekripsi data, serta
+              pemrograman komputer untuk transformasi data.
+            </p>
+            <div class="penerapan-example">encode(x) ↔ decode(x)</div>
+          </div>
+          <div class="penerapan-card">
+            <div class="penerapan-icon math-icon">
+              <i class="fas fa-square-root-alt"></i>
+            </div>
+            <h4>Matematika</h4>
+            <p>
+              Digunakan untuk menyelesaikan persamaan, transformasi fungsi, dan
+              fungsi trigonometri invers (arcsin, arccos, arctan).
+            </p>
+            <div class="penerapan-example">arcsin(sin x) = x</div>
+          </div>
+          <div class="penerapan-card">
+            <div class="penerapan-icon eco-icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h4>Ekonomi</h4>
+            <p>
+              Digunakan dalam analisis biaya dan keuntungan, serta fungsi
+              permintaan invers untuk menentukan harga dari kuantitas.
+            </p>
+            <div class="penerapan-example">P = f⁻¹(Q)</div>
+          </div>
+          <div class="penerapan-card">
+            <div class="penerapan-icon fisika-icon">
+              <i class="fas fa-atom"></i>
+            </div>
+            <h4>Fisika</h4>
+            <p>
+              Digunakan dalam perhitungan hubungan variabel fisika, seperti
+              mencari waktu dari jarak, atau suhu dari energi.
+            </p>
+            <div class="penerapan-example">t = f⁻¹(s)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== O. KESIMPULAN ===== -->
+    <section class="section section-alt" id="kesimpulan">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-flag-checkered"></i> K. Kesimpulan
+          </div>
+          <h2 class="section-title">
+            Rangkuman <span class="gradient-text">Materi</span>
+          </h2>
+          <p class="section-subtitle">
+            Poin-poin penting yang perlu diingat tentang fungsi invers
+          </p>
+        </div>
+
+        <div class="kesimpulan-intro">
+          <p>
+            Fungsi invers adalah fungsi kebalikan dari suatu fungsi yang dapat
+            mengembalikan nilai hasil ke nilai awal. Untuk memiliki invers,
+            suatu fungsi harus merupakan fungsi satu-satu. Menentukan invers
+            dilakukan dengan menukar variabel x dan y, kemudian menyelesaikan
+            persamaan. Fungsi invers sangat penting dalam matematika dan banyak
+            digunakan dalam teknologi, ekonomi, fisika, dan berbagai bidang
+            lainnya.
+          </p>
+        </div>
+
+        <div class="kesimpulan-grid">
+          <div class="kesimpulan-item">
+            <div class="k-num">01</div>
+            <div class="k-content">
+              <h4>Definisi</h4>
+              <p>
+                Fungsi invers f⁻¹ membalik pemetaan f. Jika f(x) = y maka f⁻¹(y)
+                = x. Keduanya saling berkebalikan.
+              </p>
+            </div>
+          </div>
+          <div class="kesimpulan-item">
+            <div class="k-num">02</div>
+            <div class="k-content">
+              <h4>Syarat</h4>
+              <p>
+                Fungsi harus bijektif (satu-satu dan onto). Tidak ada dua nilai
+                x yang menghasilkan y yang sama.
+              </p>
+            </div>
+          </div>
+          <div class="kesimpulan-item">
+            <div class="k-num">03</div>
+            <div class="k-content">
+              <h4>Cara Mencari</h4>
+              <p>
+                Ganti f(x) → y, tukar x dan y, selesaikan untuk y, lalu ubah
+                menjadi f⁻¹(x).
+              </p>
+            </div>
+          </div>
+          <div class="kesimpulan-item">
+            <div class="k-num">04</div>
+            <div class="k-content">
+              <h4>Grafik</h4>
+              <p>
+                Grafik f⁻¹(x) adalah refleksi grafik f(x) terhadap garis y = x.
+                Titik (a,b) menjadi (b,a).
+              </p>
+            </div>
+          </div>
+          <div class="kesimpulan-item">
+            <div class="k-num">05</div>
+            <div class="k-content">
+              <h4>Sifat Penting</h4>
+              <p>
+                f(f⁻¹(x)) = f⁻¹(f(x)) = x dan (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹. Invers
+                ganda: (f⁻¹)⁻¹ = f.
+              </p>
+            </div>
+          </div>
+          <div class="kesimpulan-item">
+            <div class="k-num">06</div>
+            <div class="k-content">
+              <h4>Penerapan</h4>
+              <p>
+                Digunakan dalam teknologi (enkripsi), matematika (trigonometri),
+                ekonomi, dan fisika.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- K. Sifat-Sifat -->
+        <div class="sifat-section">
+          <h3 class="sifat-title">
+            <i class="fas fa-list-ul"></i> K. Sifat-Sifat Fungsi Invers
+          </h3>
+          <div class="sifat-grid">
+            <div class="sifat-card">
+              <div class="sifat-num">1</div>
+              <div class="sifat-content">
+                <h5>Invers dari invers adalah fungsi itu sendiri</h5>
+                <div class="sifat-formula">(f⁻¹)⁻¹ = f</div>
+              </div>
+            </div>
+            <div class="sifat-card">
+              <div class="sifat-num">2</div>
+              <div class="sifat-content">
+                <h5>Komposisi fungsi dengan invers menghasilkan identitas</h5>
+                <div class="sifat-formula">f(f⁻¹(x)) = x</div>
+              </div>
+            </div>
+            <div class="sifat-card">
+              <div class="sifat-num">3</div>
+              <div class="sifat-content">
+                <h5>Domain fungsi menjadi range invers, dan sebaliknya</h5>
+                <div class="sifat-formula">Dom(f) = Ran(f⁻¹)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="fas fa-infinity"></i> Matematika
+          </div>
+          <p>Website yang berisi tentang materi fungsi invers</p>
+        </div>
+        <div class="footer-info">
+          <div class="footer-detail">
+            <i class="fas fa-user"></i> <strong>Dibuat oleh:</strong> Naila
+            Nurul Maghfiroh
+          </div>
+          <div class="footer-detail">
+            <i class="fas fa-school"></i> <strong>Kelas:</strong> XI SIJA 3
+          </div>
+          <div class="footer-detail">
+            <i class="fas fa-calendar"></i> <strong>Tahun:</strong> 2026
+          </div>
+          <div class="footer-detail">
+            <i class="fas fa-book"></i>
+            <strong>Mata Pelajaran:</strong> Matematika
+          </div>
+        </div>
+        <div class="footer-topics">
+          <h5>Topik Materi</h5>
+          <div class="topic-tags">
+            <span>Fungsi Invers</span>
+            <span>Komposisi Fungsi</span>
+            <span>Grafik Fungsi</span>
+            <span>Fungsi Bijektif</span>
+            <span>Fungsi Identitas</span>
+            <span>Fungsi Akar</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Materi fungsi invers · Naila Nurul Maghfiroh(27)</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
